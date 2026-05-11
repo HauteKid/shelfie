@@ -3,25 +3,61 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #f5f0e8;
+  --bg-card: #fafaf5;
+  --bg-secondary: #ede8df;
+  --text-primary: #1c1c1a;
+  --text-secondary: #7a7570;
+  --text-muted: #b4afa8;
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --accent: #1c1c1a;
+  --radius-card: 12px;
+  --radius-pill: 20px;
+  --radius-btn: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+  html {
+    font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  body {
+    background-color: var(--bg-page);
+    background-image:
+      radial-gradient(1200px 800px at 20% -10%, rgba(255, 252, 246, 0.9), transparent 55%),
+      radial-gradient(900px 600px at 100% 0%, rgba(237, 232, 223, 0.55), transparent 50%);
+    color: var(--text-primary);
+    font-family: "Palatino Linotype", Palatino, Georgia, serif;
+    min-height: 100vh;
+  }
+  .font-serif-display {
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@keyframes scan {
+  0%,
+  100% {
+    top: 20%;
   }
+  50% {
+    top: 80%;
+  }
+}
+
+.animate-scan-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  animation: scan 2s ease-in-out infinite;
 }

@@ -9,8 +9,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        "bg-page": "var(--bg-page)",
+        "bg-card": "var(--bg-card)",
+        "bg-secondary": "var(--bg-secondary)",
+        "text-primary": "var(--text-primary)",
+        "text-secondary": "var(--text-secondary)",
+        "text-muted": "var(--text-muted)",
+        border: "var(--border-subtle)",
+        accent: "var(--accent)",
+      },
+      fontFamily: {
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"Segoe UI"',
+          "Roboto",
+          "sans-serif",
+        ],
+        serif: ["var(--font-lora)", "Georgia", "serif"],
+      },
+      borderRadius: {
+        card: "12px",
+        pill: "20px",
+        btn: "14px",
       },
     },
   },
